@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Review Agent — Multi-Dimension AI Review</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="badge"><span class="badge-dot"></span>Multi-Criteria AI Agent</div>
+    <h1>An Agent That Reviews Code<br>Like a <em>Senior Developer</em></h1>
+    <p class="subtitle">Paste any code. The agent checks it across 5 independent dimensions — bugs, security, performance, style, best practices — then combines them into one verdict.</p>
+
+    <div class="loop-diagram">
+      <div class="loop-chip">🐛 Bugs</div>
+      <div class="loop-chip">🔒 Security</div>
+      <div class="loop-chip">⚡ Performance</div>
+      <div class="loop-chip">✨ Style</div>
+      <div class="loop-chip">📐 Best Practices</div>
+    </div>
+  </div>
+
+  <div class="setup-alert" id="setupAlert">
+    ⚠️ <strong>Server setup needed:</strong> <code>GROQ_API_KEY</code> isn't set on this server.
+    Get a free key at <strong>console.groq.com</strong>, then set it and restart the Flask app.
+  </div>
+
+  <div class="card">
+    <div class="field-label">Code to Review</div>
+    <div class="lang-tabs">
+      <div class="lang-tab active" data-lang="python" onclick="setLang('python')">Python</div>
+      <div class="lang-tab" data-lang="javascript" onclick="setLang('javascript')">JavaScript</div>
+      <div class="lang-tab" data-lang="java" onclick="setLang('java')">Java</div>
+    </div>
+    <textarea class="code-textarea" id="codeInput" placeholder="Paste your code here..."></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" id="runBtn" onclick="runReview()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Run Review
+      </button>
+      <button class="btn-outline" onclick="loadSample()">📋 Load Sample Code (with bugs)</button>
+    </div>
+  </div>
+
+  <div id="errorBox"></div>
+
+  <div id="feedSection">
+    <div class="feed-header">
+      <div class="feed-status-dot" id="statusDot"></div>
+      <div class="feed-title" id="feedTitle">Agent reviewing...</div>
+    </div>
+    <div class="dims-grid" id="dimsGrid"></div>
+
+    <div class="verdict-card" id="verdictCard">
+      <div class="verdict-header">
+        <div class="verdict-icon" id="verdictIcon">✅</div>
+        <div>
+          <div class="verdict-text" id="verdictText">Looks Good</div>
+          <div class="verdict-sub" id="verdictSub">No major issues found</div>
+        </div>
+      </div>
+      <div class="verdict-stats" id="verdictStats"></div>
+      <div class="action-bar">
+        <button class="btn-sec" onclick="downloadReport()">⬇️ Download Report (.json)</button>
+        <button class="btn-sec" onclick="resetForm()">🔄 Review Another</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>🎓 Learning Note:</strong> Each dimension is checked with a SEPARATE, focused LLM call instead of one giant prompt asking for everything at once. This isolation makes each check more reliable — the agent isn't trying to think about security and style at the same time. The final verdict is aggregated with plain Python, not another AI call. Uses Groq's free API.
+  </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
